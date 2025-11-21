@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes - POS Miscelánea Mary</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -13,14 +14,13 @@
         <div class="logo">POS MISCELÁNEA MARY</div>
         <nav>
             <ul>
-                <li><a href="index.html" ><span class="material-icons">home</span> Inicio </a></li>
-                <li><a href="ventas.html" ><span class="material-icons">sell</span> Ventas</a></li>
+                <li><a href="ventas.html"><span class="material-icons">sell</span> Ventas</a></li>
                 <li><a href="inventario.html"><span class="material-icons">inventory_2</span> Inventario</a></li>
                 <li><a href="clientes.html"><span class="material-icons">groups</span> Clientes</a></li>
-                <li><a href="proveedores.html"><span class="material-icons">local_shipping</span> Proveedores</a></li>
-                <li><a href="reportes.html" class="active"><span class="material-icons">bar_chart</span> Reportes</a></li>
+                <li><a href="proveedores.html" class="active"><span class="material-icons">local_shipping</span> Proveedores</a></li>
+                <li><a href="reportes.html"><span class="material-icons">bar_chart</span> Reportes</a></li>
                 <li><a href="configuracion.html"><span class="material-icons">settings</span> Configuración</a></li>
-                <li><a href="#"><span class="material-icons">logout</span> Cerrar Sesión</a></li>
+                <li><a href="main.html"><span class="material-icons">logout</span> Cerrar Sesión</a></li>
             </ul>
         </nav>
     </div>
@@ -47,16 +47,46 @@
 
             <div class="report-display">
                 <h3>Resultados del Reporte</h3>
-                <div id="reportResults">
-                    <p>Selecciona un tipo de reporte y haz clic en "Generar" para ver los resultados.</p>
-                    <!-- Los resultados del reporte se cargarán aquí dinámicamente -->
+
+                <div class="summary-cards">
+                    <div class="card">
+                        <h4>Ingresos Totales</h4>
+                        <p id="totalRevenue">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h4>Ventas Totales</h4>
+                        <p id="totalSales">0</p>
+                    </div>
+                    <div class="card">
+                        <h4>Ticket Promedio</h4>
+                        <p id="averageTicket">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h4>Ventas por Mes</h4>
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="top-products-container">
+                    <h4>Productos Más Vendidos</h4>
+                    <table id="topProductsTable">
+                        <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad Vendida</th>
+                        </tr>
+                        </thead>
+                        <tbody id="topProductsTableBody">
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
     </div>
 
-    <script src="reportes.js" defer></script>
+    <script src="js/reportes.js" defer></script>
 </body>
 </html>
 
